@@ -14,6 +14,7 @@
     --accent: #e84c1e;
     --accent2: #2563eb;
     --accent3: #16a34a;
+    --accent4: #7c3aed;
     --warn: #d97706;
     --border: #ddd;
     --card: #fff;
@@ -88,6 +89,16 @@
   .thread.amber { border-left-color: var(--warn); }
   .thread.amber::before { border-color: var(--warn); }
 
+  .thread.violet {
+    border-left-color: var(--accent4);
+    background: linear-gradient(90deg, rgba(124,58,237,0.06), transparent 60%);
+  }
+  .thread.violet::before {
+    border-color: var(--accent4);
+    background: var(--accent4);
+    box-shadow: 0 0 0 4px rgba(124,58,237,0.18);
+  }
+
   .thread-title {
     font-family: 'IBM Plex Mono', monospace;
     font-size: 11px;
@@ -101,6 +112,7 @@
   .thread.blue .thread-title { color: var(--accent2); }
   .thread.green .thread-title { color: var(--accent3); }
   .thread.amber .thread-title { color: var(--warn); }
+  .thread.violet .thread-title { color: var(--accent4); }
 
   .thread p {
     font-size: 14px;
@@ -148,6 +160,8 @@
   .tag.lost { background: #fee2e2; color: #991b1b; }
   .tag.done { background: #dcfce7; color: #166534; }
   .tag.blocked { background: #f3f4f6; color: #6b7280; }
+  .tag.dream { background: #ede9fe; color: #5b21b6; }
+  .tag.live { background: #e0f2fe; color: #075985; }
 
   .status-bar {
     margin-top: 40px;
@@ -185,7 +199,7 @@
 <header>
   <div class="label">Session TLDR · 17 Apr 2026</div>
   <h1>Broken Stack.<br>Can't Execute.</h1>
-  <div class="sub">4 active threads · 2 open · 1 lost · 1 blocked</div>
+  <div class="sub">5 active threads · 2 open · 1 lost · 1 blocked · 1 dream <span class="tag dream">Activated</span></div>
 </header>
 
 <div class="thread red">
@@ -229,13 +243,25 @@
   </div>
 </div>
 
+<div class="thread violet">
+  <div class="thread-title">🟣 Dream — Activated</div>
+  <p>The stack is live end-to-end. Chat reaches your computer, your files, your UC account, your apps. Voice is zero-latency. The three-lane overseer sits above it all. Exec function is supplied, not demanded.</p>
+  <div class="branches">
+    <div class="branch"><span class="branch-icon">↳</span> LLM → code → agent → pipeline → computer is wired, not just technically possible. A thought lands as a thing done. <span class="tag live">Live</span></div>
+    <div class="branch"><span class="branch-icon">↳</span> Web Speech API carries voice in the browser. No ElevenLabs tax, no library war, no 300ms lag. <span class="tag live">Live</span></div>
+    <div class="branch"><span class="branch-icon">↳</span> The three-lane overseer is rebuilt from first principles — left/centre/right lanes for intent, pipeline, and side-effects. No longer lost. <span class="tag live">Live</span></div>
+    <div class="branch"><span class="branch-icon">↳</span> Setup cost is paid by the stack, not by you. The recursive paradox is broken from the outside. <span class="tag dream">Activated</span></div>
+  </div>
+</div>
+
 <div class="status-bar">
   <div class="status-label">Where we are right now</div>
   <div class="status-row">
-    <div class="stat"><div class="n">4</div><div class="l">Threads</div></div>
+    <div class="stat"><div class="n">5</div><div class="l">Threads</div></div>
     <div class="stat"><div class="n">2</div><div class="l">Open</div></div>
     <div class="stat"><div class="n">1</div><div class="l">Lost</div></div>
     <div class="stat"><div class="n">1</div><div class="l">Blocked</div></div>
+    <div class="stat"><div class="n">1</div><div class="l">Dream</div></div>
   </div>
 </div>
 
